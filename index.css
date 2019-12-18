@@ -1,0 +1,134 @@
+body {
+  background : #f9f4ef;
+  font-family: 'Source Sans Pro', sans-serif;
+}
+
+header {
+  padding : 30px 0;
+  background : #020826;
+}
+
+header h1 {
+  margin-bottom : 0;
+  height : 300px;
+  background : url("images/logo.png") center center no-repeat;
+  text-indent : -9999px;
+  background-size : contain;
+}
+
+header address {
+  position : relative;
+  top : -10px;
+  color : #f25042;
+  font-weight : bold;
+  font-family: 'Montserrat', sans-serif;
+  font-size : 1.1em;
+  text-align : center;
+}
+
+header address * {
+  margin : 0 10px;
+}
+header address:first-child {
+  margin : 0;
+}
+header address:last-child {
+  margin : 0;
+}
+header address a {
+  color : #f25042;
+}
+
+header address a:hover {
+  color : #fff;
+}
+
+address a.facebook {
+  display : inline-block;
+  width : 45px;
+  text-indent : -9999px;
+  background : url("images/fb.svg") 0 0 no-repeat;
+}
+
+main .container {
+  padding : 40px 0;
+}
+
+main > .alt {
+  background : #eaddcf;
+}
+
+main img {
+  display : block;
+  padding : 10px;
+  max-width: 100%;
+}
+
+main h2 {
+  padding : 10px;
+  color : #020826;
+  font-family: 'Montserrat', sans-serif;
+  font-size : 2.25em;
+}
+
+main p {
+  padding : 10px;
+  color : #716040;
+  font-size : 1.35em;
+}
+
+main p.highlight {
+  color : #f25042;
+  font-weight : bold;
+}
+
+.btn.btn-primary {
+  color : #fff;
+  background : #8c7851;
+  border : none !important;
+  font-size : 1em;
+  padding : 15px 60px;
+  font-weight : 700;
+}
+
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn.btn-primary:active,
+.btn.btn-primary:hover,
+.btn.btn-primary:focus {
+  color : #020826;
+  background : #f25042;
+  outline : none;
+  border : none !important;
+  box-shadow : 0 5px 15px -10px rgba(31, 18, 53, 0.6) !important;
+}
+
+footer {
+  padding : 60px 0;
+  border-bottom : 20px solid #020826;
+  color : #f25042;
+  background : #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size : 1em;
+}
+
+footer address span,
+footer address tel {
+  display : block;
+}
+
+footer a {
+  color : #f25042;
+}
+
+footer a:hover {
+  color : #020826;
+}
+
+footer span:first-child {
+  color : #020826;
+  font-size : 1.2em;
+}
+
+footer a.facebook {
+  margin-top : 1em;
+}

@@ -16,6 +16,12 @@ header h1 {
   background-size : contain;
 }
 
+@media only screen and (max-device-width : 767px) {
+  header h1 {
+    height : 150px;
+  }
+}
+
 header address {
   position : relative;
   top : -10px;
@@ -24,6 +30,18 @@ header address {
   font-family: 'Montserrat', sans-serif;
   font-size : 1.1em;
   text-align : center;
+}
+
+@media only screen and (max-device-width : 767px) {
+  header address {
+    top : 0;
+  }
+}
+
+@media only screen and (min-device-width : 1025px) {
+  br {
+    display : none;
+  }
 }
 
 header address * {

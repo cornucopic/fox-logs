@@ -77,7 +77,7 @@ main p {
   font-size : 1.35em;
 }
 
-main p.highlight {
+main .highlight {
   color : #f25042;
   font-weight : bold;
 }

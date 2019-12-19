@@ -150,3 +150,72 @@ footer span:first-child {
 footer a.facebook {
   margin-top : 1em;
 }
+
+.contact-form-overlay {
+  display : none;
+  position : fixed;
+  top : 0;
+  left : 0;
+  z-index : 10;
+  width : 100%;
+  height : 100%;
+  background : rgba(0,0,0,0.5);
+}
+
+.contact-form-overlay.showing {
+  display : block;
+}
+
+form {
+  background : #fff;
+  width : 600px;
+  max-width : 100%;
+  margin : 0 auto;
+  padding : 10px;
+  box-shadow : 0 2px 8px rgba(0,0,0,0.4);
+  font-size : 0.9em;
+}
+
+@media only screen and (min-device-width : 768px) {
+  form {
+    margin-top : 20px;
+  }
+}
+
+form input[type="text"],
+form input[type="email"],
+textarea {
+  border : 1px solid rgba(0,0,0,0.4);
+  font-size : 0.75em;
+  width : 250px;
+  padding : 10px;
+}
+
+form label {
+  width : 120px;
+}
+
+form p {
+  margin-bottom : 0.5em;
+}
+
+h2 + p {
+  margin-bottom : 0;
+}
+
+form span {
+  color : #f25042;
+  font-size : 1.25em;
+  padding-left : 10px;
+  font-weight : bold;
+}
+
+form a.btn-primary {
+  background : #bbb !important;
+}
+
+@media only screen and (min-device-width : 768px) {
+  form input[type="submit"] {
+    margin-left : 120px;
+  }
+}

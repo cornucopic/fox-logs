@@ -36,6 +36,38 @@
     </header>
 
     <main>
+
+      <div class="contact-form-overlay" id="popup">
+        <form id="my-form"
+          action="https://formspree.io/moqjvgpl"
+          method="POST"
+        >
+          <h2>Contact us</h2>
+          <p>
+            Arrange a delivery, enquire about costs, or just say hello!
+          </p>
+
+          <span id="my-form-status"></span>
+
+          <p>
+            <label>Email:</label>
+            <input type="email" name="email" class="required" />
+          </p>
+          <p>
+          <label>Telephone:</label>
+          <input type="text" name="telephone" class="required" />
+          </p>
+          <p>
+          <label>Message:</label>
+          <textarea name="message" rows="4" class="required" ></textarea>
+          </p>
+          <p>
+          <input class="btn btn-primary" type="submit" id="my-form-button" value="Send" />
+          <a class="btn btn-primary" class="close" id="close">Close</a>
+          </p>
+        </form>
+      </div>
+
       <div class="container">
 
         <div class="row">
@@ -60,7 +92,7 @@
             </p>
 
             <p>
-              <a href="#" class="btn btn-primary">Contact us</a>
+              <a href="#" class="btn btn-primary open-form">Contact us</a>
             </p>
           </div>
 
@@ -103,7 +135,7 @@
                 <span class="highlight">free delivery zone.</span>
               </p>
               <p>
-                <a href="#" class="btn btn-primary">Contact us</a>
+                <a href="#" class="btn btn-primary open-form">Contact us</a>
               </p>
             </div>
 
@@ -144,7 +176,7 @@
             </p>
 
             <p>
-              <a href="#" class="btn btn-primary">Contact us now to arrange a delivery</a>
+              <a href="#" class="btn btn-primary open-form">Contact us now to arrange a delivery</a>
             </p>
           </div>
 
@@ -173,6 +205,76 @@
         </div>
       </div>
     </footer>
+
+
+    <script>
+      window.addEventListener("DOMContentLoaded", function() {
+
+        var form = document.getElementById("my-form");
+        var button = document.getElementById("my-form-button");
+        var status = document.getElementById("my-form-status");
+
+        var popup = document.getElementById("popup");
+        var els = [].slice.call(document.querySelectorAll("form .required"));
+
+        [].slice.call(document.querySelectorAll(".open-form")).forEach(function(el) {
+          el.addEventListener("click", function(ev) {
+            ev.preventDefault();
+            popup.classList.add("showing");
+          });
+        });
+
+        document.getElementById("close").addEventListener("click", function(ev) {
+          ev.preventDefault();
+          popup.classList.remove("showing");
+        });
+
+        function success() {
+          form.reset();
+          button.style = "display: none ";
+          status.innerHTML = "Thanks for your message - we'll be in touch soon!";
+
+          els.forEach(function(el) {
+            el.parentNode.style = "display: none ";
+          });
+        }
+
+        function error() {
+          status.innerHTML = "Oops! There was a problem.";
+        }
+
+        form.addEventListener("submit", function(ev) {
+          ev.preventDefault();
+
+          var completedCount = 0;
+          els.forEach(function(el) {
+            el.value.length > 0 && completedCount++;
+          });
+          if (completedCount < els.length) {
+            status.innerHTML = "Please complete all fields.";
+            return false;
+          }
+
+          var data = new FormData(form);
+          ajax(form.method, form.action, data, success, error);
+        });
+      });
+
+      function ajax(method, url, data, success, error) {
+        var xhr = new XMLHttpRequest();
+        xhr.open(method, url);
+        xhr.setRequestHeader("Accept", "application/json");
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState !== XMLHttpRequest.DONE) return;
+          if (xhr.status === 200) {
+            success(xhr.response, xhr.responseType);
+          } else {
+            error(xhr.status, xhr.response, xhr.responseType);
+          }
+        };
+        xhr.send(data);
+      }
+    </script>
 
   </body>
 </html>

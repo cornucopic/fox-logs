@@ -4,6 +4,8 @@
     <title>Fox Logs</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700|Source+Sans+Pro:400,700&display=auto" rel="stylesheet">
     <link rel="stylesheet" href="index.min.css">
 
@@ -66,7 +68,8 @@
           <label>Message:</label>
           <textarea name="message" rows="4" class="required" ></textarea>
           </p>
-          <p>
+          <div class="g-recaptcha" data-sitekey="6LcUr70ZAAAAANF_7xwTS9DCPzch4hH5EGRuwwIT"></div>
+          <p>  
           <input class="btn btn-primary" type="submit" id="my-form-button" value="Send" />
           <a class="btn btn-primary" class="close" id="close">Close</a>
           </p>

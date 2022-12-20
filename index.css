@@ -219,3 +219,15 @@ form a.btn-primary {
     margin-left : 120px;
   }
 }
+
+.banner {
+  padding : 20px;
+  background : #f25042;
+  color : #020826;
+  text-align : center;
+  font-size : 1.3em;
+}
+
+.banner strong {
+  white-space: nowrap;
+}

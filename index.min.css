@@ -4,3 +4,10 @@ background: #fff;
 background-size: contain;
 color: #202020;
 }
+/* Christmas */
+.banner {
+background: #F25041 url(/images/baubles.png) center center no-repeat;
+background-size: contain;
+color: #fff;
+text-shadow: 0 0 22px rgba(0, 0, 0.1);
+}
